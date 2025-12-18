@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button id="btn-new" class="toolbar-btn" title="New Window (⌘N)">New</button>
+      <button id="btn-open" class="toolbar-btn" title="Open (⌘O)">Open</button>
+      <button id="btn-save" class="toolbar-btn" title="Save (⌘S)">Save</button>
+    </div>
+    <div class="toolbar-right">
+      <button id="btn-prettify" class="toolbar-btn toolbar-btn-primary" title="Format JSON">Prettify</button>
+      <button id="btn-minify" class="toolbar-btn" title="Minify JSON">Minify</button>
+    </div>
+  </div>
+
+  <!-- Split view container -->
+  <div class="split-container">
+    <!-- Left: Editor -->
+    <div class="split-pane split-pane-left">
+      <div id="editor-container"></div>
+    </div>
+
+    <!-- Resizer -->
+    <div class="split-resizer" id="split-resizer"></div>
+
+    <!-- Right: Tree view -->
+    <div class="split-pane split-pane-right">
+      <div id="tree-content" class="tree-content"></div>
+    </div>
+  </div>
+
+  <!-- Status bar -->
+  <div class="status-bar">
+    <div class="status-item" id="status-validation">
+      <span class="status-icon">●</span>
+      <span id="status-text">Ready</span>
+    </div>
+    <div class="status-item" id="status-info">
+      <span id="status-lines">0 lines</span>
+      <span class="status-separator">•</span>
+      <span id="status-size">0 bytes</span>
+    </div>
+  </div>
+
+  <!-- Monaco Editor -->
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+  <script src="tree-view.js"></script>
+  <script src="monaco-setup.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
