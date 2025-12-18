@@ -17,10 +17,12 @@ class WindowManager {
       height: 700,
       minWidth: 600,
       minHeight: 400,
+      title: 'LogJSON',
       titleBarStyle: 'hiddenInset', // macOS unified titlebar
-      trafficLightPosition: { x: 20, y: 22 },
+      trafficLightPosition: { x: 12, y: 16 },
       backgroundColor: '#1e1e1e',
       show: false, // Show after ready-to-show
+      icon: path.join(__dirname, '../build/icon.png'),
       webPreferences: {
         preload: path.join(__dirname, '../preload/preload.js'),
         contextIsolation: true,
@@ -80,7 +82,7 @@ class WindowManager {
         });
         state.filePath = filePath;
         state.window.setRepresentedFilename(filePath); // macOS feature
-        state.window.setTitle(path.basename(filePath));
+        state.window.setTitle(`${path.basename(filePath)} - LogJSON`);
       }
     } catch (error) {
       dialog.showErrorBox('Error', `Failed to open file: ${error.message}`);
@@ -180,7 +182,7 @@ class WindowManager {
       state.isModified = false;
       state.window.setDocumentEdited(false);
       state.window.setRepresentedFilename(filePath);
-      state.window.setTitle(path.basename(filePath));
+      state.window.setTitle(`${path.basename(filePath)} - LogJSON`);
       state.window.webContents.send('file-saved', filePath);
       return true;
     } catch (error) {

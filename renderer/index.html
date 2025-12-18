@@ -7,16 +7,46 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Toolbar -->
-  <div class="toolbar">
-    <div class="toolbar-left">
-      <button id="btn-new" class="toolbar-btn" title="New Window (⌘N)">New</button>
-      <button id="btn-open" class="toolbar-btn" title="Open (⌘O)">Open</button>
-      <button id="btn-save" class="toolbar-btn" title="Save (⌘S)">Save</button>
+  <!-- Titlebar (top row) -->
+  <div class="titlebar">
+    <div class="titlebar-left"></div>
+    <div class="titlebar-center">
+      <span id="file-name" class="file-name">Untitled</span>
     </div>
-    <div class="toolbar-right">
-      <button id="btn-prettify" class="toolbar-btn toolbar-btn-primary" title="Format JSON">Prettify</button>
-      <button id="btn-minify" class="toolbar-btn" title="Minify JSON">Minify</button>
+    <div class="titlebar-right"></div>
+  </div>
+
+  <!-- Toolbar controls (bottom row) -->
+  <div class="toolbar-controls">
+    <div class="toolbar-section toolbar-left">
+      <button id="btn-prettify" class="toolbar-icon-btn" title="Prettify JSON (⌘⇧P)">
+        <i data-feather="align-left"></i>
+      </button>
+      <button id="btn-minify" class="toolbar-icon-btn" title="Minify JSON (⌘⇧M)">
+        <i data-feather="minimize-2"></i>
+      </button>
+      <button id="btn-wrap" class="toolbar-icon-btn active" title="Toggle Soft Wrap">
+        <i data-feather="toggle-right"></i>
+      </button>
+    </div>
+    <div class="toolbar-section toolbar-center">
+      <button id="btn-new" class="toolbar-icon-btn" title="New Window (⌘N)">
+        <i data-feather="file-plus"></i>
+      </button>
+      <button id="btn-open" class="toolbar-icon-btn" title="Open File (⌘O)">
+        <i data-feather="folder"></i>
+      </button>
+      <button id="btn-save" class="toolbar-icon-btn" title="Save File (⌘S)">
+        <i data-feather="save"></i>
+      </button>
+    </div>
+    <div class="toolbar-section toolbar-right">
+      <button id="btn-collapse-all" class="toolbar-icon-btn" title="Collapse All">
+        <i data-feather="minus-square"></i>
+      </button>
+      <button id="btn-expand-all" class="toolbar-icon-btn" title="Expand All">
+        <i data-feather="plus-square"></i>
+      </button>
     </div>
   </div>
 
@@ -32,6 +62,17 @@
 
     <!-- Right: Tree view -->
     <div class="split-pane split-pane-right">
+      <!-- JSON navigation panel -->
+      <div class="json-navigation-panel" id="json-nav-panel">
+        <div class="json-nav-info">
+          <span id="json-count-label">No JSON found</span>
+        </div>
+        <div class="json-nav-controls" id="json-nav-controls" style="display: none;">
+          <button class="json-nav-btn" id="btn-prev-json" title="Previous JSON">◀</button>
+          <select id="json-selector" class="json-selector"></select>
+          <button class="json-nav-btn" id="btn-next-json" title="Next JSON">▶</button>
+        </div>
+      </div>
       <div id="tree-content" class="tree-content"></div>
     </div>
   </div>
@@ -49,8 +90,12 @@
     </div>
   </div>
 
+  <!-- Feather Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
   <!-- Monaco Editor -->
   <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+  <script src="json-scanner.js"></script>
   <script src="tree-view.js"></script>
   <script src="monaco-setup.js"></script>
   <script src="renderer.js"></script>

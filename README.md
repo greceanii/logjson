@@ -1,6 +1,6 @@
-# JSON Viewer
+# LogJSON
 
-macOS-native JSON viewer built with Electron.
+Elegant JSON viewer and editor with syntax highlighting, tree navigation, and real-time validation.
 
 ## Features
 
@@ -12,7 +12,17 @@ macOS-native JSON viewer built with Electron.
 - **macOS integration** — Unified titlebar, traffic lights, document state
 - **Light/Dark theme** — Follows system appearance
 
-## Installation
+## Installation for End Users
+
+1. Download the latest `LogJSON-X.X.X-arm64.dmg` from releases
+2. Open the DMG and drag LogJSON to Applications folder
+3. **Important:** On first launch, if you see "cannot be opened" error, run this command in Terminal:
+   ```bash
+   xattr -cr /Applications/LogJSON.app
+   ```
+   Then launch LogJSON from Applications
+
+## Development Setup
 
 ```bash
 npm install

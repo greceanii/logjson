@@ -33,7 +33,7 @@ class JSONTreeView {
     }
   }
 
-  createNode(value, key, isRoot = false, path = '') {
+  createNode(value, key, isRoot = false, path = '', depth = 0) {
     const nodeWrapper = document.createElement('div');
     const node = document.createElement('div');
     node.className = 'tree-node';
@@ -44,7 +44,20 @@ class JSONTreeView {
     const type = this.getType(value);
     const isExpandable = type === 'object' || type === 'array';
     const currentPath = path ? `${path}.${key}` : key;
-    const isCollapsed = this.collapsedPaths.has(currentPath);
+
+    // First level (depth 0 = root, depth 1 = first level children) should be expanded by default
+    // depth > 1 means second level and deeper - those should be collapsed by default
+    let isCollapsed = false;
+    if (this.collapsedPaths.has(currentPath)) {
+      // Explicitly collapsed by user
+      isCollapsed = true;
+    } else if (depth > 0) {
+      // Second level and deeper - collapsed by default
+      isCollapsed = true;
+    } else {
+      // Root and first level - expanded by default
+      isCollapsed = false;
+    }
 
     // Toggle arrow
     const toggle = document.createElement('span');
@@ -113,7 +126,7 @@ class JSONTreeView {
 
     if (type === 'object') {
       Object.entries(value).forEach(([childKey, childValue]) => {
-        const childNode = this.createNode(childValue, childKey, false, currentPath);
+        const childNode = this.createNode(childValue, childKey, false, currentPath, depth + 1);
         childrenContainer.appendChild(childNode);
       });
 
@@ -125,7 +138,7 @@ class JSONTreeView {
 
     } else if (type === 'array') {
       value.forEach((childValue, index) => {
-        const childNode = this.createNode(childValue, `[${index}]`, false, currentPath);
+        const childNode = this.createNode(childValue, `[${index}]`, false, currentPath, depth + 1);
         childrenContainer.appendChild(childNode);
       });
 
@@ -178,6 +191,43 @@ class JSONTreeView {
   clear() {
     this.container.innerHTML = '';
     this.collapsedPaths.clear();
+  }
+
+  expandAll() {
+    // Clear all collapsed paths
+    this.collapsedPaths.clear();
+
+    // Update UI - find all collapsed children and expand them
+    const collapsedElements = this.container.querySelectorAll('.tree-children.collapsed');
+    collapsedElements.forEach(el => {
+      el.classList.remove('collapsed');
+    });
+
+    // Update all toggle arrows
+    const toggles = this.container.querySelectorAll('.tree-toggle:not(.leaf)');
+    toggles.forEach(toggle => {
+      toggle.classList.add('expanded');
+    });
+
+    console.log('Expanded all tree nodes');
+  }
+
+  collapseAll() {
+    // Find all expandable nodes and collapse them
+    const allChildren = this.container.querySelectorAll('.tree-children:not(.collapsed)');
+    allChildren.forEach(el => {
+      el.classList.add('collapsed');
+    });
+
+    // Update all toggle arrows
+    const toggles = this.container.querySelectorAll('.tree-toggle:not(.leaf)');
+    toggles.forEach(toggle => {
+      toggle.classList.remove('expanded');
+    });
+
+    // Mark all paths as collapsed (we'll rebuild this on next interaction)
+    // For simplicity, we just update the UI here
+    console.log('Collapsed all tree nodes');
   }
 }
 
