@@ -1,7 +1,7 @@
 {
   "name": "logjson",
   "productName": "LogJSON",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Elegant JSON viewer and editor with syntax highlighting, tree navigation, and real-time validation",
   "main": "main/main.js",
   "scripts": {
@@ -22,6 +22,7 @@
     "forge": {
       "packagerConfig": {
         "icon": "build/icon",
+        "arch": "universal",
         "osxSign": {
           "identity": "Developer ID Application: BR TEAM PRO SRL (EW34XYNN4J)"
         },

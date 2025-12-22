@@ -61,6 +61,7 @@ renderer/       — UI (HTML/CSS/JS)
 ```bash
 npm run package  # Package for current platform
 npm run make     # Create distributable
+npx electron-forge make --platform=darwin --arch=universal # Create universal DMG
 ```
 
 ## Security
