@@ -4,13 +4,13 @@ node_modules/
 # Build artifacts
 out/
 dist/
-build/
 
 # Electron Forge
 .webpack/
 
 # macOS
 .DS_Store
+**/.DS_Store
 *.swp
 *.swo
 
@@ -21,11 +21,28 @@ npm-debug.log*
 # Environment
 .env
 .env.local
+.env.*.local
 
 # IDE
 .vscode/
+.idea/
 *.sublime-*
+
+# Local Claude assistant config
+.claude/
+CLAUDE.md
+
+# Internal planning docs (not for public consumption)
+docs/superpowers/
 
 # Temporary files
 *.tmp
 .cache/
+
+# Vendored runtime deps (copied by scripts/copy-vendor.mjs)
+renderer/vendor/
+
+# Test artifacts
+playwright-report/
+test-results/
+coverage/

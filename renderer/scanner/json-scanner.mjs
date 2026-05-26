@@ -208,5 +208,4 @@ class JSONScanner {
   }
 }
 
-// Export for use in renderer
-window.JSONScanner = JSONScanner;
+export { JSONScanner };

@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JSON Viewer</title>
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <title>LogJSON</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -90,14 +92,13 @@
     </div>
   </div>
 
-  <!-- Feather Icons -->
-  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <!-- Feather Icons (classic script — global `feather`) -->
+  <script src="vendor/feather/feather.min.js"></script>
 
-  <!-- Monaco Editor -->
-  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
-  <script src="json-scanner.js"></script>
-  <script src="tree-view.js"></script>
-  <script src="monaco-setup.js"></script>
-  <script src="renderer.js"></script>
+  <!-- Monaco AMD loader (classic script — sets global `require`/`define`) -->
+  <script src="vendor/monaco/vs/loader.js"></script>
+
+  <!-- ESM entrypoint -->
+  <script type="module" src="app.mjs"></script>
 </body>
 </html>

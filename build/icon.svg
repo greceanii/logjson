@@ -1,0 +1,50 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A90E2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7B68EE;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+
+  <!-- Left brace { -->
+  <path d="M 180 100
+           C 155 100, 140 115, 140 140
+           L 140 210
+           C 140 230, 125 240, 100 245
+           C 125 250, 140 260, 140 280
+           L 140 350
+           C 140 375, 155 390, 180 390
+           C 165 390, 158 383, 158 368
+           L 158 285
+           C 158 260, 145 250, 115 247
+           C 145 244, 158 234, 158 209
+           L 158 122
+           C 158 107, 165 100, 180 100 Z"
+        fill="url(#bgGradient)"
+        stroke="url(#bgGradient)"
+        stroke-width="2"/>
+
+  <!-- Right brace } -->
+  <path d="M 332 100
+           C 357 100, 372 115, 372 140
+           L 372 210
+           C 372 230, 387 240, 412 245
+           C 387 250, 372 260, 372 280
+           L 372 350
+           C 372 375, 357 390, 332 390
+           C 347 390, 354 383, 354 368
+           L 354 285
+           C 354 260, 367 250, 397 247
+           C 367 244, 354 234, 354 209
+           L 354 122
+           C 354 107, 347 100, 332 100 Z"
+        fill="url(#bgGradient)"
+        stroke="url(#bgGradient)"
+        stroke-width="2"/>
+
+  <!-- Decorative dots inside braces -->
+  <circle cx="220" cy="245" r="12" fill="url(#bgGradient)"/>
+  <circle cx="256" cy="245" r="12" fill="url(#bgGradient)"/>
+  <circle cx="292" cy="245" r="12" fill="url(#bgGradient)"/>
+</svg>

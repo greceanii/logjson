@@ -1,0 +1,44 @@
+<svg width="660" height="450" viewBox="0 0 660 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2C3E50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A252F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A90E2;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#7B68EE;stop-opacity:0.15" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="660" height="450" fill="url(#bg)"/>
+
+  <!-- Decorative pattern -->
+  <circle cx="100" cy="80" r="120" fill="url(#accent)"/>
+  <circle cx="560" cy="370" r="140" fill="url(#accent)"/>
+
+  <!-- Grid pattern -->
+  <g opacity="0.03">
+    <line x1="0" y1="150" x2="660" y2="150" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="0" y1="300" x2="660" y2="300" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="220" y1="0" x2="220" y2="450" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="440" y1="0" x2="440" y2="450" stroke="#FFFFFF" stroke-width="1"/>
+  </g>
+
+  <!-- Decorative braces -->
+  <g opacity="0.08" transform="translate(50, 50)">
+    <path d="M 20 40 C 10 40, 5 45, 5 55 L 5 75 C 5 82, 2 85, -2 87 C 2 89, 5 92, 5 99 L 5 119 C 5 129, 10 134, 20 134"
+          fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  </g>
+
+  <g opacity="0.08" transform="translate(580, 320)">
+    <path d="M 0 40 C 10 40, 15 45, 15 55 L 15 75 C 15 82, 18 85, 22 87 C 18 89, 15 92, 15 99 L 15 119 C 15 129, 10 134, 0 134"
+          fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  </g>
+
+  <!-- Instruction text -->
+  <text x="330" y="410" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif"
+        font-size="16" fill="#FFFFFF" opacity="0.6" text-anchor="middle">
+    Drag LogJSON to Applications folder
+  </text>
+</svg>

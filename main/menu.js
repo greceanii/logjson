@@ -5,7 +5,7 @@ function createApplicationMenu(windowManager) {
 
   const template = [
     ...(isMac ? [{
-      label: 'JSON Viewer',
+      label: 'LogJSON',
       submenu: [
         { role: 'about' },
         { type: 'separator' },

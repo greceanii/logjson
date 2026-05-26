@@ -3,33 +3,35 @@
 class JSONTreeView {
   constructor(containerId) {
     this.container = document.getElementById(containerId);
-    console.log('TreeView container:', this.container);
     if (!this.container) {
       console.error('TreeView container not found:', containerId);
     }
     this.collapsedPaths = new Set(); // Track collapsed nodes
+    this._data = null; // Last successfully rendered data
   }
 
   render(jsonData) {
-    console.log('TreeView.render called with:', jsonData);
     this.container.innerHTML = '';
 
     if (!jsonData) {
-      console.log('No data to display');
+      this._data = null;
       this.container.innerHTML = '<div style="padding: 16px; color: var(--text-secondary);">No data to display</div>';
       return;
     }
 
     try {
       const parsed = typeof jsonData === 'string' ? JSON.parse(jsonData) : jsonData;
-      console.log('Parsed JSON:', parsed);
+      this._data = parsed;
       const tree = this.createNode(parsed, '', true);
-      console.log('Tree node created:', tree);
       this.container.appendChild(tree);
-      console.log('Tree appended to container');
     } catch (e) {
+      this._data = null;
       console.error('TreeView render error:', e);
-      this.container.innerHTML = `<div style="padding: 16px; color: var(--error);">Invalid JSON: ${e.message}</div>`;
+      this.container.innerHTML = '';
+      const errDiv = document.createElement('div');
+      errDiv.style.cssText = 'padding: 16px; color: var(--error);';
+      errDiv.textContent = `Invalid JSON: ${e.message}`;
+      this.container.appendChild(errDiv);
     }
   }
 
@@ -193,43 +195,37 @@ class JSONTreeView {
     this.collapsedPaths.clear();
   }
 
-  expandAll() {
-    // Clear all collapsed paths
-    this.collapsedPaths.clear();
+  _walkPaths(value, path = '', out = []) {
+    // Skip the empty-string root path so collapseAll leaves the root expanded.
+    if (path) out.push(path);
+    if (value && typeof value === 'object') {
+      const entries = Array.isArray(value)
+        ? value.map((v, i) => [`[${i}]`, v])
+        : Object.entries(value);
+      for (const [k, v] of entries) {
+        const childPath = path ? `${path}.${k}` : k;
+        this._walkPaths(v, childPath, out);
+      }
+    }
+    return out;
+  }
 
-    // Update UI - find all collapsed children and expand them
-    const collapsedElements = this.container.querySelectorAll('.tree-children.collapsed');
-    collapsedElements.forEach(el => {
+  expandAll() {
+    this.collapsedPaths.clear();
+    // DOM-update: remove collapsed class and mark all toggles expanded
+    this.container.querySelectorAll('.tree-children.collapsed').forEach(el => {
       el.classList.remove('collapsed');
     });
-
-    // Update all toggle arrows
-    const toggles = this.container.querySelectorAll('.tree-toggle:not(.leaf)');
-    toggles.forEach(toggle => {
+    this.container.querySelectorAll('.tree-toggle:not(.leaf)').forEach(toggle => {
       toggle.classList.add('expanded');
     });
-
-    console.log('Expanded all tree nodes');
   }
 
   collapseAll() {
-    // Find all expandable nodes and collapse them
-    const allChildren = this.container.querySelectorAll('.tree-children:not(.collapsed)');
-    allChildren.forEach(el => {
-      el.classList.add('collapsed');
-    });
-
-    // Update all toggle arrows
-    const toggles = this.container.querySelectorAll('.tree-toggle:not(.leaf)');
-    toggles.forEach(toggle => {
-      toggle.classList.remove('expanded');
-    });
-
-    // Mark all paths as collapsed (we'll rebuild this on next interaction)
-    // For simplicity, we just update the UI here
-    console.log('Collapsed all tree nodes');
+    if (!this._data) return;
+    this.collapsedPaths = new Set(this._walkPaths(this._data));
+    this.render(this._data);
   }
 }
 
-// Export for use in renderer.js
-window.JSONTreeView = JSONTreeView;
+export { JSONTreeView };

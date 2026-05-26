@@ -3,9 +3,6 @@ const path = require('path');
 const WindowManager = require('./WindowManager');
 const { createApplicationMenu } = require('./menu');
 
-// Disable hardware acceleration for better compatibility
-app.disableHardwareAcceleration();
-
 app.whenReady().then(() => {
   // Initialize window manager
   const windowManager = new WindowManager();

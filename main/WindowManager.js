@@ -27,7 +27,10 @@ class WindowManager {
         preload: path.join(__dirname, '../preload/preload.js'),
         contextIsolation: true,
         nodeIntegration: false,
-        sandbox: false
+        sandbox: true,
+        // Forward the E2E test flag to the renderer/preload via argv so the
+        // app can gate test-only globals (e.g. window.setEditorContent).
+        additionalArguments: process.env.E2E_TEST === '1' ? ['--e2e-test'] : []
       }
     });
 
@@ -72,11 +75,27 @@ class WindowManager {
 
   async loadFileIntoWindow(windowId, filePath) {
     try {
+      const stat = await fs.stat(filePath);
+      if (stat.size > 50 * 1024 * 1024) {
+        const state = this.windows.get(windowId);
+        if (!state) return;
+        const { response } = await dialog.showMessageBox(state.window, {
+          type: 'warning',
+          buttons: ['Open anyway', 'Cancel'],
+          defaultId: 1,
+          message: 'Large file',
+          detail: `This file is ${(stat.size / 1024 / 1024).toFixed(1)} MiB. Opening may freeze the editor.`
+        });
+        if (response === 1) return;
+      }
+
       const content = await fs.readFile(filePath, 'utf-8');
+      const cleaned = content.charCodeAt(0) === 0xFEFF ? content.slice(1) : content;
+
       const state = this.windows.get(windowId);
       if (state) {
         state.window.webContents.send('file-loaded', {
-          content,
+          content: cleaned,
           filePath,
           fileName: path.basename(filePath)
         });
@@ -102,8 +121,14 @@ class WindowManager {
     });
 
     if (response === 0) { // Save
-      await this.handleSaveFile(windowId);
-      state.window.destroy();
+      try {
+        const ok = await this.handleSaveFile(windowId);
+        if (ok) state.window.destroy();
+        // If save failed (renderer hung, write error, etc.), keep the window alive
+        // so the user's data is not lost.
+      } catch (err) {
+        dialog.showErrorBox('Save failed', err?.message ?? 'Unknown error');
+      }
     } else if (response === 1) { // Don't Save
       state.window.destroy();
     }
@@ -115,6 +140,7 @@ class WindowManager {
     ipcMain.handle('dialog:openFile', async (event) => {
       const windowId = this.getWindowIdByWebContents(event.sender);
       const state = this.windows.get(windowId);
+      if (!state) return;
 
       const { canceled, filePaths } = await dialog.showOpenDialog(state.window, {
         properties: ['openFile'],
@@ -128,6 +154,12 @@ class WindowManager {
 
     // Save file dialog
     ipcMain.handle('dialog:saveFile', async (event, content) => {
+      if (typeof content !== 'string') {
+        throw new Error('Invalid content type: expected string');
+      }
+      if (content.length > 100 * 1024 * 1024) { // 100 MB cap
+        throw new Error('Content too large');
+      }
       const windowId = this.getWindowIdByWebContents(event.sender);
       return await this.handleSaveFile(windowId, content);
     });
@@ -147,10 +179,24 @@ class WindowManager {
       }
     });
 
-    // File drop
-    ipcMain.on('file:dropped', async (event, filePath) => {
-      const windowId = this.getWindowIdByWebContents(event.sender);
-      await this.loadFileIntoWindow(windowId, filePath);
+  }
+
+  async getEditorContent(windowId) {
+    const state = this.windows.get(windowId);
+    if (!state) throw new Error('Window not found');
+    return new Promise((resolve, reject) => {
+      const channel = `editor:content:${Date.now()}:${Math.random().toString(36).slice(2)}`;
+      // If the renderer crashes or never replies within 5s, reject — never silently
+      // resolve to '' (that would write zero bytes over the user's file on save).
+      const timer = setTimeout(() => {
+        ipcMain.removeAllListeners(channel);
+        reject(new Error('Renderer did not respond with editor content'));
+      }, 5000);
+      ipcMain.once(channel, (_, content) => {
+        clearTimeout(timer);
+        resolve(content);
+      });
+      state.window.webContents.send('editor:requestContent', channel);
     });
   }
 
@@ -158,9 +204,10 @@ class WindowManager {
     const state = this.windows.get(windowId);
     if (!state) return false;
 
-    // If no content provided, request from renderer
-    if (!content) {
-      content = await state.window.webContents.executeJavaScript('window.getEditorContent()');
+    // If no content provided, request it from the renderer via the official
+    // IPC bridge instead of executeJavaScript, which bypasses contextBridge.
+    if (content === null) {
+      content = await this.getEditorContent(windowId);
     }
 
     let filePath = state.filePath;
